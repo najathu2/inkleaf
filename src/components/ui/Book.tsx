@@ -6,12 +6,16 @@ import { initials } from '@/lib/format';
 /** A made-up cover: the book's colour with its title, like a cloth-bound spine. */
 export function Cover({ book, size = 'md' }: { book: Pick<Book, 'title' | 'author' | 'color'>; size?: 'sm' | 'md' | 'lg' }) {
   const [a, b] = COVER_COLORS[book.color % COVER_COLORS.length] ?? COVER_COLORS[0];
-  const dims = { sm: 'h-[60px] w-10 p-1', md: 'h-24 w-16 text-[9.5px] py-2 pl-2 pr-1', lg: 'h-36 w-24 text-[13px] py-2.5 pl-2.5 pr-1.5' }[size];
+  const dims = { sm: 'h-[60px] w-10 p-1', md: 'h-24 w-16 py-2 pl-2 pr-1', lg: 'h-36 w-24 py-2.5 pl-2.5 pr-1.5' }[size];
+  // shrink the title so its longest word fits on the cover
+  const longest = Math.max(1, ...(book.title || 'Untitled').split(/\s+/).map((w) => w.length));
+  const base = size === 'lg' ? 13 : 10;
+  const fontSize = Math.max(size === 'lg' ? 9 : 7, Math.min(base, (base * 7.5) / longest));
   return (
     <span aria-hidden className={`relative flex shrink-0 flex-col justify-end overflow-hidden rounded-[4px_10px_10px_4px] font-display font-semibold leading-tight text-white shadow-[0_2px_6px_rgb(0_0_0/0.18)] ${dims}`}
       style={{ background: `linear-gradient(160deg, ${a}, ${b})` }}>
       <span className="absolute inset-y-0 left-[5px] w-[2px] bg-white/30" />
-      {size !== 'sm' && <span className="line-clamp-4 pl-1 hyphens-auto [overflow-wrap:break-word]">{book.title || 'Untitled'}</span>}
+      {size !== 'sm' && <span className="line-clamp-4 pl-1 [overflow-wrap:break-word]" style={{ fontSize }}>{book.title || 'Untitled'}</span>}
     </span>
   );
 }

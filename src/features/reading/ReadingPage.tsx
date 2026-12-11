@@ -120,7 +120,7 @@ export function ReadingPage() {
             <Link to={path('stats')} className="rounded-card bg-stats-soft p-4">
               <span className="inline-flex rounded-full bg-surface px-2.5 py-1 text-xs font-bold text-stats">🎯 {year} goal</span>
               <p className="num mt-2 font-display text-[32px] leading-none text-stats">{doneYear}{goal > 0 && <span className="text-lg"> / {goal}</span>}</p>
-              <p className="mt-1 text-sm">{pace ? (pace.diff > 0 ? `${pace.diff} ahead of pace` : pace.diff === 0 ? 'Right on pace' : `${-pace.diff} behind pace`) : 'books read'}</p>
+              <p className="mt-1 text-sm">{goal && doneYear >= goal ? 'Goal reached 🎉' : pace ? (pace.diff > 0 ? `${pace.diff} ahead of pace` : pace.diff === 0 ? 'Right on pace' : `${-pace.diff} behind pace`) : 'books read'}</p>
             </Link>
             <div className="rounded-card bg-challenge-soft p-4">
               <span className="inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-xs font-bold text-challenge"><Flame size={13} aria-hidden /> Streak</span>
