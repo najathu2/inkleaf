@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+test-results
+playwright-report
+*.log
+*.tsbuildinfo
+dist-preview
+etsy/
+public/icons
